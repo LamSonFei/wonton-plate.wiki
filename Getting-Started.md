@@ -6,8 +6,8 @@
 Webpack is used here for bundling all our application into 2 packages:
  * A vendor one, supposedly not changing often
  * An application one, regrouping all the actual application code
-
-This is the minimum setup but this could be optimized further. Plus, some of the other elements directly fetched from CDNs, such as the FontAwesome icons, could also benefit from a bit of bundle rethinking.
+  
+This is the minimum setup but this could be optimized further. Plus, some of the other elements directly fetched from CDNs, such as the FontAwesome icons, could also benefit from a bit of bundle rethinking.  
 
 There are three Webpack setups, 2 and 3 extend the common one:
  1. [Common](https://github.com/LamSonFei/wonton-plate/blob/master/webpack.common.js)
@@ -27,7 +27,7 @@ There are three Webpack setups, 2 and 3 extend the common one:
  4. [Test](https://github.com/LamSonFei/wonton-plate/blob/master/webpack.test.js)
    * Roots for the modules
    * Node.js test context setup
-
+  
 ### Code splitting with loaders
 Webpack is _unfortunately_ used quite intensively in the application code, especially through loaders.
 These loaders allow the import of HTML and/or CSS code in the Web Components definitions written in Javascript.
@@ -44,7 +44,7 @@ To import a CSS file as a string, the raw loader needs to be called explicitly:
 ```
 import css from '!!raw-loader!./styles.css';
 ```
-The last one is particularly useful when using Shadow DOM and the style needs to be injected in the HTML template.
+The last one is particularly useful when using Shadow DOM and the style needs to be injected in the HTML template.  
 
 ### PWA
 Progressive Web App capabilities can be directly coded but Webpack helps generating all the needed files.
@@ -61,7 +61,7 @@ if ('serviceWorker' in navigator) {
     });
 }
 ```
-
+  
 ### Static assets
 Static assets, such as images we would like progressively rendered, are copied over to the bundle target folder by Webpack. The Copy Plugin configuration is in the [Common](https://github.com/LamSonFei/wonton-plate/blob/master/webpack.common.js) file.
 
