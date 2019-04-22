@@ -9,13 +9,14 @@ Webpack is used here for bundling all our application into 2 packages:
 
 This is the minimum setup but this could be optimized further. Plus, some of the other elements directly fetched from CDNs, such as the FontAwesome icons, could also benefit from a bit of bundle rethinking.
 
-There are three Webpack setup, 2 and 3 extend the common one:
+There are three Webpack setups, 2 and 3 extend the common one:
  1. [Common](https://github.com/LamSonFei/wonton-plate/blob/master/webpack.common.js)
    * Bundling / chunking definitions
    * Loaders definitions
    * Index.html generation from [template](https://github.com/LamSonFei/wonton-plate/blob/master/src/index.html) + generated bundles
    * PWA setup
    * Roots for the modules - this allows the shortening of imports paths
+   * Static assets copying
  2. [Development](https://github.com/LamSonFei/wonton-plate/blob/master/webpack.dev.js)
    * Development server
    * Source map
@@ -46,7 +47,24 @@ import css from '!!raw-loader!./styles.css';
 The last one is particularly useful when using Shadow DOM and the style needs to be injected in the HTML template.
 
 ### PWA
+Progressive Web App capabilities can be directly coded but Webpack helps generating all the needed files.
+All the configuration for PWA is inside the [Common](https://github.com/LamSonFei/wonton-plate/blob/master/webpack.common.js) configuration.
+A piece of code is also needed in the [index.js](https://github.com/LamSonFei/wonton-plate/blob/master/src/index.js) file:
+```
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/service-worker.js').then(registration => {
+            log.info('SW registered: ', registration);
+        }).catch(registrationError => {
+            log.warn('SW registration failed: ', registrationError);
+        });
+    });
+}
+```
+
 ### Static assets
+Static assets, such as images we would like progressively rendered, are copied over to the bundle target folder by Webpack. The Copy Plugin configuration is in the [Common](https://github.com/LamSonFei/wonton-plate/blob/master/webpack.common.js) file.
+
 
 ## External libraries
 ### RxJS
