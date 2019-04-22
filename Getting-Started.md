@@ -2,7 +2,11 @@
 
 ## Webpack application features
 
+Webpack is a powerful tool that is used in Wonton Plate as both a bundler and a JS library (require, lazy loading...).
+One of its usage trade-off is that your application becomes tightly coupled to it.
+
 ### Bundling / Chunking
+
 Webpack is used here for bundling all our application into 2 packages:
  * A vendor one, supposedly not changing often
  * An application one, regrouping all the actual application code
@@ -29,6 +33,7 @@ There are three Webpack setups, 2 and 3 extend the common one:
    * Node.js test context setup
   
 ### Code splitting with loaders
+
 Webpack is _unfortunately_ used quite intensively in the application code, especially through loaders.
 These loaders allow the import of HTML and/or CSS code in the Web Components definitions written in Javascript.
 
@@ -44,9 +49,16 @@ To import a CSS file as a string, the raw loader needs to be called explicitly:
 ```
 import css from '!!raw-loader!./styles.css';
 ```
-The last one is particularly useful when using Shadow DOM and the style needs to be injected in the HTML template.  
+The last one is particularly useful when using Shadow DOM and the style needs to be injected in the HTML template. 
+
+Finally, Webpack allows for dynamic imports on all browsers:
+```
+import('some.js').then(module => { ... });
+```
+
 
 ### PWA
+
 Progressive Web App capabilities can be directly coded but Webpack helps generating all the needed files.
 All the configuration for PWA is inside the [Common](https://github.com/LamSonFei/wonton-plate/blob/master/webpack.common.js) configuration.
 A piece of code is also needed in the [index.js](https://github.com/LamSonFei/wonton-plate/blob/master/src/index.js) file:
@@ -63,13 +75,31 @@ if ('serviceWorker' in navigator) {
 ```
   
 ### Static assets
+
 Static assets, such as images we would like progressively rendered, are copied over to the bundle target folder by Webpack. The Copy Plugin configuration is in the [Common](https://github.com/LamSonFei/wonton-plate/blob/master/webpack.common.js) file.
 
 
 ## External libraries
+
+The application template and demo uses some libraries for specific purposes.
+
 ### RxJS
+
+[RxJS](https://rxjs-dev.firebaseapp.com/) is used for the reactive parts. It can be replaced or completely removed depending on the programmer's needs.
+I find it very convenient to create local data stores, broadcasting changes to the whole application, with the [BehaviorSubject](https://rxjs-dev.firebaseapp.com/guide/subject#behaviorsubject).
+The operations you can use on the streams out-of-the-box are very convenient and not really showcased in the Wonton application template.
+
+Nevertheless, the i18n module and the stores implementations currently rely on this library for broadcasting events.
+
 ### Lodash
+
+[Lodash](https://lodash.com/) is used here for straightforward data manipulation: [get](https://lodash.com/docs/4.17.11#get), [set](https://lodash.com/docs/4.17.11#set) and [cloneDeep](https://lodash.com/docs/4.17.11#cloneDeep). These are the three powerful utilities I wish were already available in ES these days.
+
 ### Google Firebase - Firestore
+
+Firebase is only used by the demo to showcase a bit of "real-life" use case.
+The dependency can be removed with a Thanos finger snap.
+The demo showcases Firebase authentication, CRUD Firestore operations and real-time updates.
 
 ## Application structure
 ### Components
