@@ -107,6 +107,7 @@ Nevertheless, the i18n module and the stores implementations currently rely on t
 [Firebase](https://firebase.google.com/) is only used by the demo to showcase a bit of "real-life" use case.
 The dependency can be removed with a Thanos finger snap.
 The demo showcases Firebase authentication, CRUD [Firestore](https://firebase.google.com/docs/firestore/) operations and real-time updates.
+The integration is far from perfect though, as it is only meant for the purpose of a demo.
 
 ## Application structure
 
@@ -114,8 +115,14 @@ The front-end application template has a unique entry point which is the [index.
 It resolves the initial imports and this is where you can prefetch resources.
 
 ### Components
+Components are stateless UI parts whose instances are used to compose widgets and pages.
+
 ### Widgets
+Widgets are units of display in a page that solve a business issue. They usually aren't stateless as they deliver business value, thus connecting to business data or running business operations.
+
 ### Pages
+Pages are aggregations of native elements, components and/or widgets that can be accessed through certain routes.
+See the [Routing](##Routing) section for more details.
 
 ## Mixins
 ### Why?
