@@ -122,11 +122,30 @@ Widgets are units of display in a page that solve a business issue. They usually
 
 ### Pages
 Pages are aggregations of native elements, components and/or widgets that can be accessed through certain routes.
-See the [Routing](##Routing) section for more details.
+See the [Routing](#Routing) section for more details.
 
 ## Mixins
 ### Why?
+Mixins allow us to use composition of features to enhance our components.
+Instead of extending from base components which can support all technical aspects by default, such as i18n, we can keep it lightweight by only adding what we need.
+
 ### How?
+Let us look at the class definition of a simple custom element extending an HTMLElement.
+```
+class TestComponent extends HTMLElement { ... }
+```
+If we want to listen to i18n events, we can add the i18n mixin without even touching the "Wonton" mixin which is used throughout the template.
+```
+class TestInternationalizedComponent extends mix(HTMLElement).with(I18nMixin) {
+    i18nFilesPath() {
+        return 'someDirectoryContainingMyFiles';
+    }
+    localeChangedCallback() {
+        alert('Locale bundle updated!')
+    }
+}
+```
+This allows more flexibility writing components, not forcing us to reuse a whole parent component boilerplate if we do not want to.
 
 ## Wonton Template
 ### Code structure
