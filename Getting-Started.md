@@ -55,7 +55,14 @@ Finally, Webpack allows for dynamic imports on all browsers:
 ```
 import('some.js').then(module => { ... });
 ```
-
+On a side note, to support this kind of imports:
+```
+import 'some.js';
+```
+You need to add this line in the [package.json](https://github.com/LamSonFei/wonton-plate/blob/master/package.json) file:
+```
+"sideEffects": true,
+```
 
 ### PWA
 
@@ -97,11 +104,15 @@ Nevertheless, the i18n module and the stores implementations currently rely on t
 
 ### Google Firebase - Firestore
 
-Firebase is only used by the demo to showcase a bit of "real-life" use case.
+[Firebase](https://firebase.google.com/) is only used by the demo to showcase a bit of "real-life" use case.
 The dependency can be removed with a Thanos finger snap.
-The demo showcases Firebase authentication, CRUD Firestore operations and real-time updates.
+The demo showcases Firebase authentication, CRUD [Firestore](https://firebase.google.com/docs/firestore/) operations and real-time updates.
 
 ## Application structure
+
+The front-end application template has a unique entry point which is the [index.js](https://github.com/LamSonFei/wonton-plate/blob/master/src/index.js) file.
+It resolves the initial imports and this is where you can prefetch resources.
+
 ### Components
 ### Widgets
 ### Pages
