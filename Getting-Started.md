@@ -149,6 +149,60 @@ This allows more flexibility writing components, not forcing us to reuse a whole
 
 ## Wonton Template
 ### Code structure
+Frameworks like Polymer propose ways of simplifying the code base to write Custom Elements.
+The "Wonton Template" aims for the same.
+You do not extend a WontonComponent to achieve this but you can use the WontonMixin and voilà!
+Here is how to code your component with a bit more comfort:
+```
+class MyComponent extends mix(HTMLElement).with(WontonMixin) {
+    // Wonton config
+    static componentName() {
+        return 'my-component';
+    }
+    useShadowDOM() {
+        return false; // default
+    }
+    template() {
+        return '<span class="my-component-text">Hello!</span>';
+    }
+    references() {
+        return {
+            'textContainer': '.my-component-text'
+        }
+    }
+    listeners() {
+        return {
+            'textContainer': {
+                'click': () => alert(this.text || 'Hello!')
+            }
+        }
+    }
+    propertiesAttributes() {
+        return ['text'];
+    }
+    // Lifecycle
+    static get observedAttributes() {
+        return ['text'];
+    }
+    attributeChangedCallback(name, oldValue, newValue) {
+        super.attributeChangedCallback(name, oldValue, newValue);
+        if (!this.isRendered || oldValue === newValue) return;
+        this.getRef('textContainer').textContent = newValue;
+    }
+}
+customElements.define(MyComponent.componentName(), MyComponent);
+```
+The Wonton configuration provides help for the following:
+* Functional rendering through template()
+* Children registry through getRef('childIdentifier')
+* Usage of Shadow DOM not affecting the getRef utility
+* Convenient events listeners management through connected/disconnected callbacks under the hood
+* Properties that are mapped to Element attributes with propertiesAttributes()
+
+Of course it does not replace observedAttributes, connectedCallback, disconnectedCallback or attributeChangedCallback.
+But since it makes use of connectedCallback / disconnectedCallback, it is good practice to call super.(dis)connectedCallback() when you override them.
+
+
 ### Element rendering and styling
 ### Shadow DOM and references
 ### Listeners lifecycle
@@ -175,4 +229,4 @@ This allows more flexibility writing components, not forcing us to reuse a whole
 
 ## Testing
 ### Mocha / Chai
-### JSDOM (and current limitations)
+### Karma / Chrome
